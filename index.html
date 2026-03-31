@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江树明思想体系</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --ink-light: #3d2f1a;
+    --paper: #faf6ef;
+    --paper-warm: #f2ead8;
+    --gold: #b8892a;
+    --gold-light: #d4a94e;
+    --gold-pale: #f0e0b0;
+    --red: #8b2020;
+    --red-light: #c94040;
+    --line: rgba(184,137,42,0.25);
+    --shadow: rgba(26,18,8,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* ── 背景纹理 ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(184,137,42,0.06) 31px, rgba(184,137,42,0.06) 32px),
+      repeating-linear-gradient(90deg, transparent, transparent 31px, rgba(184,137,42,0.04) 31px, rgba(184,137,42,0.04) 32px);
+    pointer-events: none;
+  }
+
+  /* ── 封面 ── */
+  .cover {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(160deg, #1a1208 0%, #2d1e0a 50%, #1a1208 100%);
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 30%, rgba(184,137,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(139,32,32,0.12) 0%, transparent 60%);
+  }
+
+  .cover-seal {
+    position: absolute; top: 48px; right: 60px;
+    width: 72px; height: 72px;
+    border: 2.5px solid var(--red-light);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(12deg);
+    opacity: 0.85;
+  }
+  .cover-seal span {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    color: var(--red-light);
+    letter-spacing: 2px;
+    writing-mode: vertical-rl;
+    line-height: 1.3;
+  }
+
+  .cover-decoration {
+    width: 180px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: shimmer 3s infinite;
+  }
+  @keyframes shimmer {
+    0%,100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .cover h1 {
+    position: relative; z-index: 1;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 900;
+    color: #f5e8c8;
+    letter-spacing: 0.15em;
+    line-height: 1.2;
+    text-shadow: 0 2px 40px rgba(184,137,42,0.3);
+    margin-bottom: 16px;
+  }
+
+  .cover h1 em {
+    display: block;
+    font-style: normal;
+    font-size: 0.45em;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    margin-bottom: 8px;
+  }
+
+  .cover-sub {
+    position: relative; z-index: 1;
+    color: rgba(240,224,176,0.6);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    margin-top: 24px;
+  }
+
+  .cover-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 40px auto;
+  }
+
+  .cover-author {
+    position: relative; z-index: 1;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    letter-spacing: 0.5em;
+  }
+
+  .cover-chapters {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+    margin-top: 48px;
+    max-width: 600px;
+  }
+
+  .cover-tag {
+    padding: 5px 16px;
+    border: 1px solid rgba(184,137,42,0.35);
+    border-radius: 2px;
+    font-size: 11px;
+    color: rgba(240,224,176,0.55);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── 导航 ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,18,8,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(184,137,42,0.2);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-right: 32px;
+    padding: 16px 0;
+    border-right: 1px solid rgba(184,137,42,0.2);
+    padding-right: 32px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav a {
+    display: block;
+    padding: 16px 14px;
+    font-size: 12px;
+    color: rgba(240,224,176,0.5);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .nav a:hover { color: var(--gold-light); }
+
+  /* ── 主体 ── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* ── 章节 ── */
+  .chapter {
+    margin-bottom: 100px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-header {
+    display: flex; align-items: flex-start; gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chapter-num {
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    background: var(--ink);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .chapter-title-wrap {}
+  .chapter-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+  }
+  .chapter-desc {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-light);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── 核心语录 ── */
+  .quote-block {
+    position: relative;
+    background: var(--ink);
+    color: var(--gold-pale);
+    padding: 32px 40px;
+    margin: 40px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .quote-block::before {
+    content: '"';
+    position: absolute; top: -12px; left: 32px;
+    font-size: 80px;
+    font-family: 'Noto Serif SC', serif;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    line-height: 2;
+    position: relative;
+  }
+  .quote-block cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.7;
+    font-style: normal;
+    letter-spacing: 0.2em;
+  }
+
+  /* ── 卡片网格 ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 32px 0;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid rgba(184,137,42,0.15);
+    border-top: 3px solid var(--gold);
+    padding: 24px;
+    box-shadow: 0 2px 20px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+  .card .tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 2px 10px;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+  }
+
+  /* ── 流程图 ── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 32px 0;
+    position: relative;
+  }
+  .flow::before {
+    content: '';
+    position: absolute;
+    left: 24px; top: 24px; bottom: 24px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .flow-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 20px 0;
+    position: relative;
+  }
+
+  .flow-dot {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: var(--paper-warm);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    position: relative; z-index: 1;
+  }
+
+  .flow-content h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .flow-content p {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  /* ── 对比表 ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin: 32px 0;
+    overflow: hidden;
+  }
+  .compare-header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--ink);
+  }
+  .compare-header span {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-align: center;
+  }
+  .compare-cell {
+    background: white;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+  .compare-cell.bad { background: #fff8f8; }
+  .compare-cell.good { background: #f8fff8; }
+  .compare-cell strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 14px; }
+
+  /* ── 标注列表 ── */
+  .anno-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+  .anno-list li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .anno-list li:last-child { border-bottom: none; }
+  .anno-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .anno-text strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-family: 'Noto Serif SC', serif;
+  }
+  .anno-text p { font-size: 13px; color: var(--ink-light); line-height: 1.8; }
+
+  /* ── 强调框 ── */
+  .highlight-box {
+    border: 1.5px solid var(--gold);
+    background: var(--gold-pale);
+    padding: 24px 28px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .highlight-box::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--gold);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    padding: 2px 12px;
+  }
+  .highlight-box p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+  .highlight-box p + p { margin-top: 10px; }
+
+  /* ── 三角模型 ── */
+  .triangle-model {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .triangle-item {
+    text-align: center;
+    padding: 28px 16px;
+    background: var(--ink);
+    color: var(--gold-pale);
+    position: relative;
+    overflow: hidden;
+  }
+  .triangle-item::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .triangle-item .ti-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(184,137,42,0.25);
+    position: absolute; top: 8px; right: 12px;
+    line-height: 1;
+  }
+  .triangle-item h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .triangle-item p {
+    font-size: 12px;
+    color: rgba(240,224,176,0.65);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  /* ── 分隔线 ── */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 48px 0 32px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-pale), transparent);
+  }
+  .divider span {
+    font-size: 18px; color: var(--gold); opacity: 0.6;
+  }
+
+  /* ── 正文 ── */
+  .body-text {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 2;
+    margin: 16px 0;
+  }
+  .body-text strong { color: var(--ink); font-weight: 700; }
+
+  /* ── 标签组 ── */
+  .tag-group {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 20px 0;
+  }
+  .tg-tag {
+    padding: 6px 16px;
+    border: 1.5px solid var(--gold);
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+    background: white;
+  }
+  .tg-tag.filled {
+    background: var(--ink);
+    color: var(--gold-pale);
+    border-color: var(--ink);
+  }
+
+  /* ── 结语 ── */
+  .ending {
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--ink);
+    margin: 80px -40px -120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ending::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(184,137,42,0.1) 0%, transparent 70%);
+  }
+  .ending h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 24px;
+    color: var(--gold-pale);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .ending p {
+    color: rgba(240,224,176,0.5);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    position: relative;
+  }
+
+  /* ── 响应式 ── */
+  @media (max-width: 680px) {
+    main { padding: 48px 20px 80px; }
+    .nav { padding: 0 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .triangle-model { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .compare-header { grid-template-columns: 1fr; }
+    .cover { padding: 60px 24px; }
+    .cover-seal { display: none; }
+  }
+
+  /* ── 滚动动画 ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="cover">
+  <div class="cover-seal"><span>江树明</span></div>
+  <div class="cover-decoration"></div>
+  <h1>
+    <em>JIANG SHUMING</em>
+    思想体系
+  </h1>
+  <p class="cover-sub">系统整理 · 2026年3月</p>
+  <div class="cover-line"></div>
+  <p class="cover-author">江 树 明</p>
+  <div class="cover-chapters">
+    <span class="cover-tag">解决问题的逻辑</span>
+    <span class="cover-tag">分析与思考方法论</span>
+    <span class="cover-tag">营销策略方法论</span>
+    <span class="cover-tag">销售管理方法论</span>
+    <span class="cover-tag">团队管理方法论</span>
+    <span class="cover-tag">效率与精力管理</span>
+    <span class="cover-tag">职场与财富哲学</span>
+    <span class="cover-tag">处世之道</span>
+  </div>
+</section>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-logo">江树明 · 思想体系</div>
+  <a href="#ch1">核心哲学</a>
+  <a href="#ch2">分析方法论</a>
+  <a href="#ch3">营销策略</a>
+  <a href="#ch4">销售管理</a>
+  <a href="#ch5">团队管理</a>
+  <a href="#ch6">效率管理</a>
+  <a href="#ch7">职场财富</a>
+  <a href="#ch8">处世之道</a>
+</nav>
+
+<main>
+
+  <!-- ══════════════════════════════ 第一章 ══════════════════════════════ -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-header">
+      <div class="chapter-num">一</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">CORE PHILOSOPHY</div>
+        <h2 class="chapter-title">核心哲学：解决问题的底层逻辑</h2>
+        <p class="chapter-desc">所有方法论的根基，贯穿工作与人生的基本态度</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>本书并非一本传统的房地产营销书籍，而是一本关于"如何解决问题"的实战指南。这套解决问题的逻辑是可以迁移到其他行业的。</p>
+      <cite>——《书籍·前言》</cite>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>谋定而后动</h3>
+        <p>想清楚了再动手。不管是策划方案还是带团队，都要先把问题想透、把风险想足，再组织开展工作。仓促行动只会制造新的问题。</p>
+        <span class="tag">核心原则</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🪞</span>
+        <h3>反求诸己</h3>
+        <p>遇到问题先从自己身上找原因。怪市场、怪对手、怪团队，都是无效的内耗。能改变的只有自己，主观可控的范围内要做到极致。</p>
+        <span class="tag">核心原则</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🙏</span>
+        <h3>对市场保持敬畏</h3>
+        <p>县域市场年度销量不会有跳跃性增长，连政府都做不到30%的突破，我们更要对市场保持足够敬畏，不要拍脑袋定目标。</p>
+        <span class="tag">核心原则</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚖️</span>
+        <h3>抓主要矛盾</h3>
+        <p>资源永远有限，精力永远有限。要从一堆可以改进的事情里找出主要矛盾，集中火力解决它，而不是眉毛胡子一把抓，全部都做等于全部没做。</p>
+        <span class="tag">核心原则</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🗡️</span>
+        <h3>刀刃向内·正视问题</h3>
+        <p>解决问题最关键的一步是敢于面对问题。做SWOT分析不是为了互相吹捧，是要把血淋淋的问题和困难呈现出来。听不得劣势的老板，开会有什么意义？</p>
+        <span class="tag">核心原则</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌊</span>
+        <h3>实事求是</h3>
+        <p>没有十二成把握就不做十足的许诺。对不确定的事情始终保持敬畏。没有调查就没有发言权，只有亲自去调研的信息才是真正属于你的发现。</p>
+        <span class="tag">核心原则</span>
+      </div>
+    </div>
+
+    <div class="divider"><span>◆</span></div>
+
+    <div class="highlight-box" data-label="关于妥协思维">
+      <p>任何时候都有大量可以改进的事情，我们的问题并不是不知道自己的不足。真正的问题是：我们的时间和精力允不允许？</p>
+      <p>工作计划不是"我想做什么"，而是"在有限的时间和资源里，我要怎么做"。学会妥协，才能把有限的精力用出效果。哪一项工作对业绩影响最大？哪些事情当前无关紧要？做出这个判断，才是真正的管理能力。</p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第二章 ══════════════════════════════ -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-header">
+      <div class="chapter-num">二</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">ANALYTICAL METHODOLOGY</div>
+        <h2 class="chapter-title">分析与思考方法论</h2>
+        <p class="chapter-desc">如何思考、如何总结、如何汇报</p>
+      </div>
+    </div>
+
+    <p class="body-text">思考不是完成任务。通宵加班能把方案赶完，但不能把方案想深。思考需要时间酝酿，需要主动驱动——<strong>动力决定质量，你越是主动思考，脑子就越厉害。</strong></p>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 完善的方案思考框架</h3>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot">收</div>
+        <div class="flow-content">
+          <h4>收集信息</h4>
+          <p>不要只有自己的数据，要有竞品的产品情况、渠道费用、活动成本、人员配置。只有自己收集的信息才会深入了解，别人整理好递过来的只会流于表面。"调查就是解决问题"是真理。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">描</div>
+        <div class="flow-content">
+          <h4>描述发现</h4>
+          <p>认真调研必然有"发现"，这个发现是调查当事人独有的。对收集来的信息进行归类、对比、处理，才能看到之前没关注的东西。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">结</div>
+        <div class="flow-content">
+          <h4>得出结论</h4>
+          <p>有了发现，必然能得出结论。没有结论的分析只是数据堆砌，总结≠报告——报告是罗列数据和事件，总结是有观点、有结论、有经验沉淀。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">方</div>
+        <div class="flow-content">
+          <h4>提出方案</h4>
+          <p>从能做的A、B、C……Z件事当中，选出现在最应该做的。全部都做等于全部没做，优先解决最重要的问题，抓住主要矛盾即可。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 四种诊断问题的方法</h3>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <h3>全链条流程检查</h3>
+        <p>不要猜想是在哪里出了问题，从头到尾把每一个环节捋一遍。就像找坏花生米：把一整碟倒出来，一颗一颗检查，毫无遗漏、逐个检查，这才是核心精髓。</p>
+        <span class="tag">最推荐</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">📅</span>
+        <h3>时序事件分析</h3>
+        <p>通过时间线上发生的事件抽丝剥茧。竞品做了什么、我们做了什么、客户做了什么，导致了什么变化？像给问题拍慢动作视频，逐帧观察症结。</p>
+        <span class="tag">时间维度</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌳</span>
+        <h3>因果关系推导</h3>
+        <p>从自身认为的因果关系全面推导，依赖经验，关键在于"全面、无遗漏"。适合经验丰富的从业者，经验不足会造成遗漏真正的原因。</p>
+        <span class="tag">经验导向</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">👥</span>
+        <h3>以下至上归类</h3>
+        <p>听取基层意见，加以处理和归类。他们可能判断力不如你，但他们是最接近客户的人。我们要的不是他们的"判断"，而是他们的"意见"。</p>
+        <span class="tag">一线视角</span>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 汇报的五条原则</h3>
+
+    <ul class="anno-list">
+      <li>
+        <div class="anno-num">1</div>
+        <div class="anno-text">
+          <strong>结论先行</strong>
+          <p>先提出总结性的思想，再说理由和思路。听众需要先知道你要讲什么，才能在后续内容中找到坐标，否则他要从你一句一句的讲话中自己分辨，容易理解偏差。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">2</div>
+        <div class="anno-text">
+          <strong>论点控制在5个以内</strong>
+          <p>人的理解和短期记忆是有限的。我们用了好几天准备的材料，不能在会上从头念到尾。要汇总提炼，让上级在会议上能消化，这才是汇报的本质。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">3</div>
+        <div class="anno-text">
+          <strong>图表是观点的支撑，不是观点本身</strong>
+          <p>当你讲PPT的时候，听者关心的不是PPT，而是你。PPT只包含最重要的信息：观点、论据、建议。大量图表堆砌不等于有深度。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">4</div>
+        <div class="anno-text">
+          <strong>总结比罗列重要</strong>
+          <p>罗列的数据和事例是没有观点的，你的看法才是最重要的，数据和事例只是为了佐证你的观点和结论。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">5</div>
+        <div class="anno-text">
+          <strong>有思考有总结，汇报是水到渠成的事</strong>
+          <p>汇报有压力，是因为前置的思考和总结没做好。真正做到了"谋定而后动"，汇报根本不存在压力——你已经把所有问题想透了，只是把它讲出来而已。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第三章 ══════════════════════════════ -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-header">
+      <div class="chapter-num">三</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">MARKETING STRATEGY</div>
+        <h2 class="chapter-title">营销策略方法论</h2>
+        <p class="chapter-desc">以县域市场为核心战场的实战打法</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>县域市场每年销量总额变化不会很大，在这种情况下的营销工作，本质上是抢市场份额。当我们增加销量，竞品项目就会减少销量。</p>
+      <cite>——《论房地产营销管理》</cite>
+    </div>
+
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 县域市场三大特质</h3>
+
+    <div class="triangle-model">
+      <div class="triangle-item">
+        <span class="ti-num">01</span>
+        <h4>区域性竞争</h4>
+        <p>房子在本地消化，多一个开发商就多一个人分蛋糕。营销本质是抢市场份额，不是做增量。</p>
+      </div>
+      <div class="triangle-item">
+        <span class="ti-num">02</span>
+        <h4>熟人口碑市场</h4>
+        <p>县城信息传递半径极短，口碑是项目的生命线。口碑好是放大价值点的前提，口碑不好再好的推广都没用。</p>
+      </div>
+      <div class="triangle-item">
+        <span class="ti-num">03</span>
+        <h4>购房荣誉感</h4>
+        <p>客户对价格敏感，但买了好小区会给他带来面子和身份感。荣誉感是项目的附加值，也是溢价的来源。</p>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 对外营销四大核心输出</h3>
+
+    <ul class="anno-list">
+      <li>
+        <div class="anno-num">A</div>
+        <div class="anno-text">
+          <strong>推广资源：饱和式覆盖，抢占制高点</strong>
+          <p>县域可用广告途径有限，在费率能承受的情况下全覆盖，进行无差别轰炸。有些广告资源不是值不值的问题，而是你不要就会被竞品抢走。优秀的营销总会根据客户分布权重做定向倾斜——找对方向打"沙枪"。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">B</div>
+        <div class="anno-text">
+          <strong>加速来访：给客户行动的理由</strong>
+          <p>先有知名度才有来访量。让目标客户尽快来的关键是驱动力：推广要体现现在来访的好处，而不是单纯曝光。对于非目标客，来了售楼部要让他们觉得有好处。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">C</div>
+        <div class="anno-text">
+          <strong>口碑：产品质量、承诺兑现、服务态度</strong>
+          <p>口碑决定去化速度和利润率。我们对买房的业主好，口碑就好；把业主当韭菜，口碑就不会好。在县域熟人市场，这不是形象工程，是实实在在影响业绩的核心因素。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">D</div>
+        <div class="anno-text">
+          <strong>价值输出：三位一体，统一口径</strong>
+          <p>价值点提炼、文案把控、销售说辞，最好由同一个人把控，形成三位一体。广告文案是一套、现场销售是另一套，能量就分散了。价值点要定期更新，随竞争形势变化而变化。</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 新项目入市的后发优势逻辑</h3>
+
+    <div class="highlight-box" data-label="核心方法">
+      <p><strong>入市即竞争，后发者先知道竞品的底牌。</strong>新项目入市，首要任务是在户型设计和小区规划上超越竞争对手——"起跑线"的优势是设计出来的，不是运营出来的。</p>
+      <p>具体做法：帮所有竞品做总平图户型点位分布，盘点每栋每个房号余货，对每个户型每个房间计算实得面积进行横向对比。做完这些，我们新项目应该出什么"牌"，答案自然就出来了。</p>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 活动举办的"前四后八"原则</h3>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📣</span>
+        <h3>大活动：做影响力</h3>
+        <p>场面要大，要有沸点。推广要蓄势，然后集中爆破。前四周博取市场关注度，后八周让事情发酵扩大影响力。一年不低于三次大活动才能维持在县里的声势。</p>
+        <span class="tag">节奏感</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎪</span>
+        <h3>小活动：做人员服务</h3>
+        <p>侧重于服务体验和放松舒适的氛围，让客户开心，大活动让客户震撼。有机会就做，见缝插针的做，保持项目持续的市场声音。</p>
+        <span class="tag">常态化</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <h3>数据驱动决策</h3>
+        <p>持续跟踪竞品推广动作、活动举办、促销价格、去化情况、人员变动。竞品换了营销负责人就要警惕，因为打法一定会变。</p>
+        <span class="tag">信息战</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第四章 ══════════════════════════════ -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-header">
+      <div class="chapter-num">四</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">SALES MANAGEMENT</div>
+        <h2 class="chapter-title">销售管理方法论</h2>
+        <p class="chapter-desc">产品说辞、谈价控制、转化率管理</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 产品介绍说辞三段式</h3>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot">问</div>
+        <div class="flow-content">
+          <h4>引导问——唤起客户对这个优势的兴趣</h4>
+          <p>介绍产品的第一步不是陈述优势，而是让客户意识到这个问题的存在。用提问的方式：一是能把走神的注意力拉回来，二是引导客户思考，产生共鸣和认同感。客户带着自己的问题来，你讲他不关心的东西，90%是无效的。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">益</div>
+        <div class="flow-content">
+          <h4>好处——具体说清楚，对客户有什么利</h4>
+          <p>不要只说"我们品牌好"——这叫概括，不叫介绍。要像介绍小芳一样具体：她身高1米7、100斤、双眼皮、高鼻梁……好在哪里，具体好在哪里，对客户有什么好处。只有客户感知到的才是真正的优势。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">比</div>
+        <div class="flow-content">
+          <h4>对比结论——主动帮客户比，先入为主</h4>
+          <p>客户一定会对比，你不比他也会自己去比，还不如在你这里就给他结论。雷军发布会当场帮客户比完，所以当场就卖了很多台车。我们讲完好处，就要加对比：我们是广西前四，在全省开发了36个楼盘，全部自己本金开发，没有贷款……</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 谈价控制三合一</h3>
+
+    <p class="body-text">依赖谈价是死路。影响业绩的因素从最前端开始：客户知不知道你、想不想了解、为什么要去你那看房、认不认可你的楼盘——<strong>最后一步才是价格。</strong>精力要放在谈价之前的环节。谈价不能杜绝，但要控制。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h3>话术：抓住客户谈价的真实动机</h3>
+        <p>客户谈价不是因为价格贵，是怕买得比别人贵！针对这个动机：项目从开盘到现在统一定价，就算县领导家人来买也是这个价，坚持统一定价是保护没有背景的普通购房者。</p>
+        <span class="tag">认知突破</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>制度：折价成交无奖励</h3>
+        <p>用利益捆绑解决问题，而不是靠管理层强压。销售人员一旦松口优惠，不管金额大小，该套带来的奖励全部不予发放。除非迫不得已，销售人员就不会轻易折价。</p>
+        <span class="tag">激励设计</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🖥️</span>
+        <h3>道具：电脑报价，提高权威性</h3>
+        <p>用Excel做全自动运算的置业预算表，输入房号自动得出折前价、折后价、首付和月供，打印出来无任何涂改。报价有权威感，客户就不好随便还价。</p>
+        <span class="tag">工具支撑</span>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 全口径统一输出</h3>
+
+    <div class="highlight-box" data-label="核心观点">
+      <p>所谓全口径，是把客户看房到下定的全流程进行预设，对每一个环节统一输出口径。这样做不是抹杀销售人员的创造力，而是集众人所长——销售能力强的人把全流程说辞初步撰写，团队共同探讨，采取最佳逻辑，再进行润色。</p>
+      <p>结果是全员对自己参与制定的说辞认同度高，背起来抵触少，输出的平均分提高，避免了吊车尾的情况出现。这种"众筹式培训"方式，是基于建构主义学习理论设计的。</p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第五章 ══════════════════════════════ -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-header">
+      <div class="chapter-num">五</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">TEAM MANAGEMENT</div>
+        <h2 class="chapter-title">团队管理方法论</h2>
+        <p class="chapter-desc">人才识别、执行力管理、空降经理人方法论</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 人才识别：四个维度</h3>
+
+    <div class="compare">
+      <div class="compare-header">
+        <span>混日子的人</span>
+        <span>真正的人才</span>
+      </div>
+      <div class="compare-cell bad">
+        <strong>动机</strong>
+        不会主动提方案，安于现状，事不关己，想的是怎么减少工作量、怎么让别人发现不了自己的无能。
+      </div>
+      <div class="compare-cell good">
+        <strong>动机</strong>
+        不停找你签方案要预算，且断定没有贪腐可能性，这就是积极的人——他找你是为了提高业绩。
+      </div>
+      <div class="compare-cell bad">
+        <strong>态度</strong>
+        事事圆滑，为了利己不得罪任何人，遇难就推卸。圆滑是利己主义，耽误了工作就不利于企业。
+      </div>
+      <div class="compare-cell good">
+        <strong>态度</strong>
+        为了推进工作，会选择放弃圆滑。大多做出成绩的人，原则分明、敢于批评、顶住压力推行政策。
+      </div>
+      <div class="compare-cell bad">
+        <strong>行为</strong>
+        搞特权，爱迟到，使唤员工做私事，背后诋毁同事，引导不利舆论。对企业的消极影响是根本性的伤害。
+      </div>
+      <div class="compare-cell good">
+        <strong>行为</strong>
+        注意自己的行为作风，积极影响面是正向的。真正为企业的人不会只是在点评，会做调研、做方案、做预判。
+      </div>
+      <div class="compare-cell bad">
+        <strong>处事</strong>
+        巧舌如簧、指点江山——点评是最容易的，应用的是常见经验和生活常识，没有深度调研就没有发言权。
+      </div>
+      <div class="compare-cell good">
+        <strong>处事</strong>
+        推功揽过。有功劳推给同事，有过错跳出来承担。久而久之大家都愿意和他合作，因为放心、可靠。
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 在企业获得认可：三位一体</h3>
+
+    <div class="triangle-model">
+      <div class="triangle-item">
+        <span class="ti-num">01</span>
+        <h4>品德</h4>
+        <p>品德不行，老板不敢给你重要工作。民企的钱是老板口袋里的，贪一分都是大忌。纵观历史，没有人靠贪小便宜发家致富。</p>
+      </div>
+      <div class="triangle-item">
+        <span class="ti-num">02</span>
+        <h4>专业</h4>
+        <p>专业能力是生存根本。分三层：满足本职工作的专业、领先当地市场的专业、行业专家级。层级不同，对应的能量级别差异巨大。</p>
+      </div>
+      <div class="triangle-item">
+        <span class="ti-num">03</span>
+        <h4>可靠</h4>
+        <p>没有十二成把握就不做十足的许诺。来不带一人，走也不带走一人。君子群而不党，不搞小党派，团队是公司的。</p>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 日常管理：早-午-晚三段法</h3>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot">早</div>
+        <div class="flow-content">
+          <h4>早计划</h4>
+          <p>上班后，部门员工集合汇报今日工作计划，罗列工作重点和工作事项，确保每个人的计划符合团队目标。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">午</div>
+        <div class="flow-content">
+          <h4>午监督</h4>
+          <p>下午上班，检查今日计划的进展程度。这是过程监督，避免一天结束才发现没按计划做，来不及补救。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot">晚</div>
+        <div class="flow-content">
+          <h4>晚复盘</h4>
+          <p>下班后盘点今日工作进展。执行不到位的，马上要求全员按正确办法执行（及时止损）；做得好的，分享给全员（推动进步）。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 会议管理：不只是提要求</h3>
+
+    <p class="body-text">经理对置业顾问开会，90%以上在提要求，项目总对管理层开会，最多的也是提工作要求。如果开会一直只会对基层提要求，<strong>团队的气氛会很压抑。</strong></p>
+
+    <div class="tag-group">
+      <span class="tg-tag filled">总结工作</span>
+      <span class="tg-tag">安排工作</span>
+      <span class="tg-tag">讨论计划</span>
+      <span class="tg-tag">提出工作方向</span>
+      <span class="tg-tag">提出工作要求</span>
+      <span class="tg-tag">落实分工</span>
+      <span class="tg-tag">解决矛盾</span>
+      <span class="tg-tag">检查进度</span>
+      <span class="tg-tag filled">市场信息分享</span>
+      <span class="tg-tag filled">组织学习</span>
+    </div>
+
+    <div class="highlight-box" data-label="量化工具使用原则">
+      <p>销售管理的量化工具（接待量对比、未成交分析、拓客推广量化、客户维护数据）是<strong>归因分析工具，不是KPI报表</strong>。不是发给员工让他们填写的，而是让团队一起分析原因。</p>
+      <p>管理者要给冰冷的数据注入温度，一起把水烧热。"添柴添火"才是管理的本质动作。</p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第六章 ══════════════════════════════ -->
+  <section class="chapter" id="ch6">
+    <div class="chapter-header">
+      <div class="chapter-num">六</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">EFFICIENCY MANAGEMENT</div>
+        <h2 class="chapter-title">效率与精力管理</h2>
+        <p class="chapter-desc">个人效率和团队效率提升的实战方法</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">⏱️</span>
+        <h3>截止时间 + 倒计时状态</h3>
+        <p>设置截止时间后进入倒计时状态，让自己有紧张感。紧张感迫使我们频繁盘点工作进度，时刻保持警醒。考前临时抱佛脚的高效率就是这个原理。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🍅</span>
+        <h3>番茄工作法：鸣枪让自己动起来</h3>
+        <p>点击"开始"那一刻是一种仪式，类似听到起跑的枪声。用这个动作代替"我要开始了"的心理决定，减轻拖延。只要开始了，至少已经在路上了。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧠</span>
+        <h3>让问题长期在脑中"挂机"</h3>
+        <p>你只有长期思考某个问题，才会从生活中毫不相关的事物上得到启发。牛顿被苹果砸中发现万有引力，不是因为苹果，是因为他一直在思考。灵感只属于持续端着枪盯着天空的人。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📝</span>
+        <h3>GTD任务管理</h3>
+        <p>清空大脑内存，把所有要做的事写下来分门别类存放。大脑是用来思考的，不是用来记事的。任何任务要问：下一个具体执行动作是什么？让计划落地成行动。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📂</span>
+        <h3>把常规事情做成模板</h3>
+        <p>有了模板，精力就从"怎么做"转向"如何做得更好"。80分的模板保证基础输出不低于80分，升级模板到90分后所有输出都在90分以上。这是持续进步的飞轮。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔒</span>
+        <h3>防干扰 + 专注度管理</h3>
+        <p>把琐碎事情安排到指定时间集中处理，把听汇报集中在固定时段，把精力最充沛的时间留给高价值的事情。不被下属的碎片化汇报打碎整块时间。</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>同样学车考驾照，有人一次通过，有人一再补考。不在车上时，前者在观察别人怎么练，认真听教练点评；后者在玩手机。同样的时间，完全不同的成效。差距就是这么来的。</p>
+      <cite>——《关于效率提升和精力管理的心得分享》</cite>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第七章 ══════════════════════════════ -->
+  <section class="chapter" id="ch7">
+    <div class="chapter-header">
+      <div class="chapter-num">七</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">CAREER & WEALTH</div>
+        <h2 class="chapter-title">职场与财富哲学</h2>
+        <p class="chapter-desc">高薪逻辑、复利模型、金钱态度</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 职场高薪三要素</h3>
+
+    <ul class="anno-list">
+      <li>
+        <div class="anno-num">1</div>
+        <div class="anno-text">
+          <strong>选择有高薪潜质的行业</strong>
+          <p>核心指标是营业额和利润总额。年营业额1千万的企业，算不可能给出高薪；营业额100亿的企业，万分之一就是100万。资金流量足够大，才能把努力和贡献加杠杆放大。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">2</div>
+        <div class="anno-text">
+          <strong>在大行业里做高难度工种</strong>
+          <p>同样在银行，卫生后勤和投资交易的收入天差地别。要从事直接创造收益的工作，高难度意味着高含金量，高薪是高难度的回报。做大事和做小事的难度是一样的，既然都要付出全力，就要确保收获配得上努力。</p>
+        </div>
+      </li>
+      <li>
+        <div class="anno-num">3</div>
+        <div class="anno-text">
+          <strong>以10年为评判标准选择企业</strong>
+          <p>如果不想在这家企业工作10年，就要尽快离开。从公司文化、生存能力、扩张雄心三个维度判断。我们没有多少个10年，以25岁起算，一个10年就到35岁了——那10年对我们来说是不可挽回的。</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="divider"><span>·</span></div>
+    <h3 style="font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:24px;color:var(--ink)">▌ 工薪阶层财富自由路径：20年复利模型</h3>
+
+    <div class="highlight-box" data-label="核心模型">
+      <p>以每年存款10万、年化15%收益测算：<strong>10年后拥有243万现金，20年后拥有1178万元。</strong>年化15%约等于中国偏股基金指数的收益，通过固收加基金+红利指数基金+低估值定投组合是有机会实现的。</p>
+      <p>人民币贬值和收入增加相互对冲。20年后本金1000万，10%年回报就是100万，而工作收入达到税前148万（税后100万）对大部分人来说极其困难。<strong>让钱为我们工作，才有可能逃离内卷。</strong></p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">💰</span>
+        <h3>对金钱的正确态度</h3>
+        <p>一个月多存5000元，持续20年就会多500万。把欲望和需求区分清楚，控制欲望才会有储蓄。储蓄为零等于没有任何抗风险能力，不是在帮自己积累，是在帮别人承担自己的风险。</p>
+        <span class="tag">节俭积累</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏦</span>
+        <h3>富人的现金流逻辑</h3>
+        <p>富人收入除了消费支出，剩下的钱都投入能生收益的资产。这些资产反过来给他产生收入。资产≠负债——房子自己住且月供占收入很大比例，就是负债；能产生租金收入的才是资产。</p>
+        <span class="tag">现金流管理</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>保险：保护积蓄的底线</h3>
+        <p>人生命最后几年会把所有积蓄花光。重疾险约2-3千/年，医疗险几百/年，总费用不如一次KTV，却能确保我们辛苦积累的钱最终留给自己而不是留给医院。</p>
+        <span class="tag">风险防御</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ 第八章 ══════════════════════════════ -->
+  <section class="chapter" id="ch8">
+    <div class="chapter-header">
+      <div class="chapter-num">八</div>
+      <div class="chapter-title-wrap">
+        <div class="chapter-label">PHILOSOPHY OF LIFE</div>
+        <h2 class="chapter-title">处世之道</h2>
+        <p class="chapter-desc">修行、无常、透明——工作与人生的底层哲学</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>所谓修行，修的是慧。闻慧是听闻阅读而来，思慧是自我辨析而来，修慧是通过身体修行亲证生命实相。真要从根本上转化为对事物的认知，必须自己亲自修出来，而不只是道理上认同。</p>
+      <cite>——《谈修行的感悟》</cite>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🌊</span>
+        <h3>无常：一切都在变化</h3>
+        <p>一切事物都在流动和变化，念头、情绪、疼痛，升起又消失，周而复始。只有亲证了无常，才能真正不执着于当下的得失，因为你知道它会过去。</p>
+        <span class="tag">修慧</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">👁️</span>
+        <h3>无我：成为观察者</h3>
+        <p>念头自己冒出来，情绪自然升起又消散，你无法命令不要有某个念头。只是如实、不评判地观察当下的身心现象——你变成了观察者，而不是被情绪和念头控制的人。</p>
+        <span class="tag">修慧</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔮</span>
+        <h3>透明：处世之道的落地</h3>
+        <p>能接纳一切因果，就不会畏惧，因为都能接受，并且知道它都会过去。对工作和人际关系都进行"透明"处理——信息极度透明会提高工作效率，并减少内耗。</p>
+        <span class="tag">处世方式</span>
+      </div>
+    </div>
+
+    <div class="divider"><span>·</span></div>
+
+    <div class="highlight-box" data-label="人生选择的优先序">
+      <p>先履行自己的责任（安置父母、积累家庭资本），然后才做自己喜欢的事。在年富力强的年纪正是创造价值的时候，如果这个时候没有"广积粮"，难道要等到35岁后再去奋斗？</p>
+      <p>走在路上因为地面不平摔了一跤，有人怪道路不平，有人反省自己没认真看路。两种不同的态度，注定了会有不同的命运。</p>
+    </div>
+
+    <div class="quote-block">
+      <p>如果10年、20年后，我们都可以如愿的仗剑天涯，那么记得约我，让我们在橘子洲头喝几杯小酒，忆往昔的奋斗与荒唐。</p>
+      <cite>——《我们该如何过好这一生》</cite>
+    </div>
+  </section>
+
+</main>
+
+<!-- 结语 -->
+<div class="ending">
+  <h2>愿这些凝结着热血与汗水的故事，在这个时代熠熠生辉</h2>
+  <p style="margin-top:16px">江树明 · 思想体系整理 · 2026年3月</p>
+</div>
+
+<script>
+  // 滚动动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.chapter').forEach(el => observer.observe(el));
+
+  // 导航高亮
+  const sections = document.querySelectorAll('.chapter');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
